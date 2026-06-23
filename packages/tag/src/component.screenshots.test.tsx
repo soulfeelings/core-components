@@ -164,6 +164,65 @@ describe(
     }),
 );
 
+describe('Tag | clear button', () => {
+    const testCase = (theme: string) =>
+        screenshotTesting({
+            cases: [
+                [
+                    theme,
+                    createSpriteStorybookUrl({
+                        componentName: 'Tag',
+                        knobs: {
+                            children: 'Тег',
+                            size: 48,
+                            showClear: true,
+                            checked: true,
+                            view: ['outlined', 'filled', 'transparent', 'muted'],
+                        },
+                        size: { width: 180, height: 90 },
+                    }),
+                ],
+                [
+                    theme,
+                    createSpriteStorybookUrl({
+                        componentName: 'Tag',
+                        knobs: {
+                            children: 'Тег',
+                            size: 48,
+                            showClear: true,
+                            checked: true,
+                            disabled: true,
+                            view: ['outlined', 'filled', 'transparent', 'muted'],
+                        },
+                        size: { width: 180, height: 90 },
+                    }),
+                ],
+                [
+                    theme,
+                    createSpriteStorybookUrl({
+                        componentName: 'Tag',
+                        knobs: {
+                            children: 'Тег',
+                            size: 48,
+                            showClear: true,
+                            checked: true,
+                            colors: 'inverted',
+                            view: ['outlined', 'filled', 'transparent', 'muted'],
+                        },
+                        size: { width: 180, height: 90 },
+                    }),
+                ],
+            ],
+            screenshotOpts: {
+                fullPage: true,
+            },
+            viewport: { width: 1024, height: 100 },
+            theme,
+        })();
+
+    availableThemes.map(testCase);
+});
+
 describe(
     'Button | screenshots pressed state',
     screenshotTesting({
@@ -199,7 +258,7 @@ describe('Tag | view variants', () => {
                         knobs: {
                             children: 'Тег',
                             size: 48,
-                            view: ['outlined', 'filled', 'transparent'],
+                            view: ['outlined', 'filled', 'transparent', 'muted'],
                             checked: [false, true],
                         },
                         size: { width: 160, height: 90 },
@@ -212,7 +271,7 @@ describe('Tag | view variants', () => {
                         knobs: {
                             children: 'Тег',
                             size: 48,
-                            view: ['outlined', 'filled', 'transparent'],
+                            view: ['outlined', 'filled', 'transparent', 'muted'],
                             disabled: true,
                             checked: [false, true],
                         },
@@ -226,7 +285,7 @@ describe('Tag | view variants', () => {
                         knobs: {
                             children: 'Тег',
                             size: 48,
-                            view: ['outlined', 'filled', 'transparent'],
+                            view: ['outlined', 'filled', 'transparent', 'muted'],
                             colors: 'inverted',
                             checked: [false, true],
                         },
@@ -256,11 +315,11 @@ describe('IndicatorTag | main props', () => {
                         packageName: 'tag',
                         componentName: 'IndicatorTag',
                         knobs: {
-                            size: [32, 40],
+                            size: [32, 40, 48],
                             shape: ['rounded', 'rectangular'],
+                            view: ['filled', 'muted'],
                             colors: 'default',
                             checked: false,
-                            disabled: false,
                             leftAddons: true,
                             dataTestId: 'indicator-ready-default',
                             indicatorProps: [{ mode: 'dot' }, { mode: 'count', value: 7 }],
@@ -274,11 +333,11 @@ describe('IndicatorTag | main props', () => {
                         packageName: 'tag',
                         componentName: 'IndicatorTag',
                         knobs: {
-                            size: [32, 40],
+                            size: [32, 40, 48],
                             shape: ['rounded', 'rectangular'],
+                            view: ['filled', 'muted'],
                             colors: 'inverted',
                             checked: true,
-                            disabled: false,
                             leftAddons: true,
                             dataTestId: 'indicator-ready-inverted',
                             indicatorProps: [{ mode: 'dot' }, { mode: 'count', value: 7 }],

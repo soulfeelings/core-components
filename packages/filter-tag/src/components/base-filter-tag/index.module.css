@@ -25,20 +25,6 @@
             border-radius: var(--tag-rounded-s-border-radius);
         }
     }
-
-    &.checked {
-        &:not(.disabled).size-32 {
-            min-width: 80px;
-        }
-
-        &:not(.disabled).size-40 {
-            min-width: 100px;
-        }
-
-        &:not(.disabled).size-48 {
-            min-width: 112px;
-        }
-    }
 }
 
 .content {
@@ -103,6 +89,10 @@
         @mixin paragraph_primary_small;
         padding: 0 var(--gap-8);
         gap: var(--gap-2);
+
+        &.withClearOnly {
+            padding-right: var(--gap-0);
+        }
     }
 
     &.size-40 {
@@ -112,15 +102,27 @@
         @mixin paragraph_primary_small;
         padding: 0 var(--gap-12);
         gap: var(--gap-2);
+
+        &.withClearOnly {
+            padding-right: var(--gap-0);
+        }
     }
 
     &.size-48 {
-        min-width: 72px;
+        min-width: 64px;
         min-height: var(--size-s-height);
 
         @mixin paragraph_primary_medium;
-        padding: 0 var(--gap-16);
+        padding: 0 var(--gap-12);
         gap: var(--gap-4);
+
+        &.withClearOnly {
+            padding-right: var(--gap-0);
+        }
+
+        &.withChevronAndClear {
+            padding-right: var(--gap-8);
+        }
     }
 
     &.open .chevron {
@@ -157,10 +159,6 @@
         &:not(:disabled) {
             &.withClear {
                 border-right-width: 0;
-
-                &.size-48 {
-                    padding-right: var(--gap-8);
-                }
             }
         }
     }
@@ -206,8 +204,16 @@
         transition: background-color 0.2s ease;
     }
 
+    &.withClearOnly:before {
+        display: none;
+    }
+
     &.size-32 {
-        padding: var(--gap-0) var(--gap-8);
+        padding: 0 var(--gap-8);
+
+        &.withClearOnly {
+            padding-left: var(--gap-2);
+        }
 
         &:before {
             height: 20px;
@@ -215,16 +221,23 @@
     }
 
     &.size-40 {
-        padding: var(--gap-0) var(--gap-12);
+        padding: 0 var(--gap-12);
 
-        &:before {
-            height: 24px;
+        &.withClearOnly {
+            padding-left: var(--gap-2);
         }
     }
 
     &.size-48 {
-        padding: var(--gap-0) var(--gap-12) var(--gap-0) var(--gap-8);
+        padding: 0 var(--gap-12) 0 var(--gap-8);
 
+        &.withClearOnly {
+            padding-left: var(--gap-4);
+        }
+    }
+
+    &.size-40,
+    &.size-48 {
         &:before {
             height: 24px;
         }

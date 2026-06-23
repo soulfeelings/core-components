@@ -34,6 +34,7 @@ export const BaseFilterTag = forwardRef<HTMLDivElement, BaseFilterTagProps & Pri
             view = 'outlined',
             onClear = () => null,
             showClear = true,
+            showArrow = true,
             block = false,
             className,
             dataTestId,
@@ -47,6 +48,12 @@ export const BaseFilterTag = forwardRef<HTMLDivElement, BaseFilterTagProps & Pri
         const valueRef = useRef<HTMLButtonElement>(null);
 
         const [focused] = useFocus(valueRef, 'keyboard');
+
+        const shouldShowChevron = !checked || showArrow;
+        const shouldShowClear = Boolean(checked && !disabled && showClear);
+
+        const withClearOnly = shouldShowClear && !shouldShowChevron;
+        const withChevronAndClear = shouldShowChevron && shouldShowClear;
 
         const handleClear = (event: MouseEvent<HTMLDivElement> | KeyboardEvent<HTMLDivElement>) => {
             event.stopPropagation();
@@ -74,7 +81,9 @@ export const BaseFilterTag = forwardRef<HTMLDivElement, BaseFilterTagProps & Pri
                     styles.component,
                     styles[shape],
                     styles[getSizeClassName(size)],
+                    colorStyles[colors][view],
                     {
+                        [colorStylesMap[colors][view]]: Boolean(colorStylesMap[colors][view]),
                         [commonStyles.checked]: checked,
                         [colorStyles[colors].checked]: checked,
                         [styles.checked]: checked,
@@ -115,17 +124,21 @@ export const BaseFilterTag = forwardRef<HTMLDivElement, BaseFilterTagProps & Pri
                             [styles.close]: !showClear,
                             [commonStyles.block]: block,
                             [commonStyles.withClear]: showClear,
+                            [commonStyles.withClearOnly]: withClearOnly,
+                            [commonStyles.withChevronAndClear]: withChevronAndClear,
                         },
                     )}
                 >
                     {leftAddons && <div className={commonStyles.addons}>{leftAddons}</div>}
                     <span className={commonStyles.content}>{children}</span>
-                    <span className={cn(commonStyles.chevron, colorStyles[colors].chevron)}>
-                        {[40, 32].includes(size) ? <ChevronDownSIcon /> : <ChevronDownMIcon />}
-                    </span>
+                    {shouldShowChevron && (
+                        <span className={cn(commonStyles.chevron, colorStyles[colors].chevron)}>
+                            {[40, 32].includes(size) ? <ChevronDownSIcon /> : <ChevronDownMIcon />}
+                        </span>
+                    )}
                 </button>
 
-                {checked && !disabled && showClear && (
+                {shouldShowClear && (
                     <div
                         role='button'
                         className={cn(
@@ -136,6 +149,9 @@ export const BaseFilterTag = forwardRef<HTMLDivElement, BaseFilterTagProps & Pri
                             styles[getSizeClassName(size)],
                             styles[shape],
                             commonStyles[shape],
+                            {
+                                [commonStyles.withClearOnly]: withClearOnly,
+                            },
                         )}
                         onClick={handleClear}
                         onKeyDown={handleClear}
