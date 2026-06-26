@@ -7,35 +7,122 @@
         background-color: var(--tag-outlined-background-color-disabled);
     }
 
-    &.muted.checked {
+    &.withClearOnly.muted.checked {
         &:not(.disabled) {
             background-color: var(--tag-muted-background-color-checked);
+
+            & .clear {
+                color: var(--filter-tag-inverted-clear-color);
+            }
         }
 
         @media (hover: hover) {
             &:not(.disabled):hover {
                 background-color: var(--tag-muted-background-color-checked-hover);
             }
+
+            &:not(.disabled):hover .clear {
+                color: var(--filter-tag-inverted-clear-color-hover);
+            }
         }
 
         &:not(.disabled):active {
             background-color: var(--tag-muted-background-color-checked-active);
+
+            & .clear {
+                color: var(--filter-tag-inverted-clear-color-active);
+            }
         }
     }
 
-    &.checked:not(.muted) {
+    &.withClearOnly.checked:not(.muted) {
         &:not(.disabled) {
             background-color: var(--tag-background-color-checked);
+
+            & .clear {
+                color: var(--filter-tag-clear-color);
+            }
         }
 
         @media (hover: hover) {
             &:not(.disabled):hover {
                 background-color: var(--tag-background-color-checked-hover);
             }
+
+            &:not(.disabled):hover .clear {
+                color: var(--filter-tag-clear-color-hover);
+            }
         }
 
         &:not(.disabled):active {
             background-color: var(--tag-background-color-checked-active);
+
+            & .clear {
+                color: var(--filter-tag-clear-color-active);
+            }
+        }
+    }
+
+    &.withClearOnly {
+        transition: background-color 0.2s ease;
+
+        & .valueButton,
+        & .valueButton.checked,
+        & .valueButton.muted.checked,
+        & .clear {
+            background-color: transparent;
+            transition:
+                color 0.2s ease,
+                border-color 0.2s ease;
+        }
+
+        & .valueButton:not(:disabled):hover,
+        & .valueButton:not(:disabled):active {
+            background-color: transparent;
+        }
+    }
+
+    &.withSplitControls {
+        & .valueButton.muted.checked + .clear {
+            color: var(--filter-tag-inverted-clear-color);
+            background-color: var(--tag-muted-background-color-checked);
+
+            &:before {
+                background-color: var(--filter-tag-inverted-clear-before-background-color);
+            }
+
+            @media (hover: hover) {
+                &:hover {
+                    color: var(--filter-tag-inverted-clear-color-hover);
+                    background-color: var(--tag-muted-background-color-checked-hover);
+                }
+            }
+
+            &:active {
+                color: var(--filter-tag-inverted-clear-color-active);
+                background-color: var(--tag-muted-background-color-checked-active);
+            }
+        }
+
+        & .valueButton.checked:not(.muted) + .clear {
+            color: var(--filter-tag-clear-color);
+            background-color: var(--tag-background-color-checked);
+
+            &:before {
+                background-color: var(--filter-tag-clear-before-background-color);
+            }
+
+            @media (hover: hover) {
+                &:hover {
+                    color: var(--filter-tag-clear-color-hover);
+                    background-color: var(--tag-background-color-checked-hover);
+                }
+            }
+
+            &:active {
+                color: var(--filter-tag-clear-color-active);
+                background-color: var(--tag-background-color-checked-active);
+            }
         }
     }
 }
@@ -118,16 +205,6 @@
             &:active:not(:disabled) {
                 background-color: var(--tag-muted-background-color-checked-active);
             }
-
-            @media (hover: hover) {
-                &:hover:not(:disabled) + .clear:before {
-                    background-color: var(--filter-tag-inverted-separator-background-color-hover);
-                }
-            }
-
-            &:active:not(:disabled) + .clear:before {
-                background-color: var(--filter-tag-inverted-separator-background-color-active);
-            }
         }
     }
 
@@ -152,16 +229,6 @@
             background-color: var(--tag-background-color-checked-active);
         }
 
-        @media (hover: hover) {
-            &:not(:disabled):hover + .clear:before {
-                background-color: var(--filter-tag-separator-background-color-hover);
-            }
-        }
-
-        &:not(:disabled):active + .clear:before {
-            background-color: var(--filter-tag-separator-background-color-active);
-        }
-
         &:disabled {
             color: var(--tag-text-color-checked-disabled);
             background-color: var(--tag-background-color-checked-disabled);
@@ -170,67 +237,5 @@
                 color: var(--filter-tag-chevron-disabled-color);
             }
         }
-    }
-}
-
-.valueButton.muted.checked + .clear {
-    color: var(--filter-tag-inverted-clear-color);
-    background-color: var(--tag-muted-background-color-checked);
-
-    &:before {
-        background-color: var(--filter-tag-inverted-clear-before-background-color);
-    }
-
-    @media (hover: hover) {
-        &:hover:before {
-            background-color: var(--filter-tag-inverted-separator-background-color-hover);
-        }
-    }
-
-    &:active:before {
-        background-color: var(--filter-tag-inverted-separator-background-color-active);
-    }
-
-    @media (hover: hover) {
-        &:hover {
-            color: var(--filter-tag-inverted-clear-color-hover);
-            background-color: var(--tag-muted-background-color-checked-hover);
-        }
-    }
-
-    &:active {
-        color: var(--filter-tag-inverted-clear-color-active);
-        background-color: var(--tag-muted-background-color-checked-active);
-    }
-}
-
-.valueButton.checked:not(.muted) + .clear {
-    color: var(--filter-tag-clear-color);
-    background-color: var(--tag-background-color-checked);
-
-    &:before {
-        background-color: var(--filter-tag-clear-before-background-color);
-    }
-
-    @media (hover: hover) {
-        &:hover:before {
-            background-color: var(--filter-tag-separator-background-color-hover);
-        }
-    }
-
-    &:active:before {
-        background-color: var(--filter-tag-separator-background-color-active);
-    }
-
-    @media (hover: hover) {
-        &:hover {
-            color: var(--filter-tag-clear-color-hover);
-            background-color: var(--tag-background-color-checked-hover);
-        }
-    }
-
-    &:active {
-        color: var(--filter-tag-clear-color-active);
-        background-color: var(--tag-background-color-checked-active);
     }
 }

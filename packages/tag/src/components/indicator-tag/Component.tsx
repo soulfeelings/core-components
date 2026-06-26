@@ -57,7 +57,7 @@ export const IndicatorTag = forwardRef<HTMLButtonElement, IndicatorTagProps>(
             dataTestId,
             onClick,
             focused = false,
-            colorStyles: _colorStyles = {},
+            colorStyles = {},
             style,
             styles = {},
             ...restProps
@@ -90,6 +90,7 @@ export const IndicatorTag = forwardRef<HTMLButtonElement, IndicatorTagProps>(
                 styles[shape],
                 className,
                 {
+                    [colorStyles?.[view]]: Boolean(colorStyles?.[view]),
                     [commonStyles.focused]: focused,
                     [colorStyle.checked]: Boolean(checked),
                 },

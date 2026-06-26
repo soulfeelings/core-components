@@ -92,6 +92,10 @@ export const BaseFilterTag = forwardRef<HTMLDivElement, BaseFilterTagProps & Pri
                         [commonStyles.focused]: focused,
                         [commonStyles.open]: open,
                         [commonStyles.block]: block,
+                        [commonStyles.withClearOnly]: withClearOnly,
+                        [colorStyles[colors].withClearOnly]: withClearOnly,
+                        [commonStyles.withSplitControls]: withChevronAndClear,
+                        [colorStyles[colors].withSplitControls]: withChevronAndClear,
                     },
                 )}
                 ref={ref}
@@ -124,7 +128,6 @@ export const BaseFilterTag = forwardRef<HTMLDivElement, BaseFilterTagProps & Pri
                             [styles.close]: !showClear,
                             [commonStyles.block]: block,
                             [commonStyles.withClear]: showClear,
-                            [commonStyles.withClearOnly]: withClearOnly,
                             [commonStyles.withChevronAndClear]: withChevronAndClear,
                         },
                     )}
@@ -149,9 +152,6 @@ export const BaseFilterTag = forwardRef<HTMLDivElement, BaseFilterTagProps & Pri
                             styles[getSizeClassName(size)],
                             styles[shape],
                             commonStyles[shape],
-                            {
-                                [commonStyles.withClearOnly]: withClearOnly,
-                            },
                         )}
                         onClick={handleClear}
                         onKeyDown={handleClear}

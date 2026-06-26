@@ -5,7 +5,7 @@
 ```jsx live
 // Одиночный выбор
 const CustomField = ({
-    label,
+    hideFieldLabel,
     selected,
     setSelectedItems,
     innerProps: { ref, ...restInnerProps },
@@ -13,7 +13,7 @@ const CustomField = ({
 }) => {
     const checkedContent = (
         <span>
-            {!label && 'Одиночный выбор:'} {selected && selected.content}
+            {!hideFieldLabel && 'Одиночный выбор:'} {selected && selected.content}
         </span>
     );
 
@@ -21,7 +21,7 @@ const CustomField = ({
 
     return (
         <div ref={ref}>
-            <FilterTag
+            <FilterTagDesktop
                 onClear={() => setSelectedItems([])}
                 view='filled'
                 checked={selected}
@@ -29,14 +29,14 @@ const CustomField = ({
                 {...restProps}
             >
                 {selected ? checkedContent : contentLabel}
-            </FilterTag>
+            </FilterTagDesktop>
         </div>
     );
 };
 
 // Множественный выбор
 const CustomFieldMultiple = ({
-    label,
+    hideFieldLabel,
     selected,
     setSelectedItems,
     selectedMultiple,
@@ -50,7 +50,7 @@ const CustomFieldMultiple = ({
             <span>Множественный выбор ({selectedMultiple.length})</span>
         ) : (
             <span>
-                {!label && 'Множественный выбор:'} {content}
+                {!hideFieldLabel && 'Множественный выбор:'} {content}
             </span>
         );
 
@@ -58,7 +58,7 @@ const CustomFieldMultiple = ({
 
     return (
         <div ref={ref}>
-            <FilterTag
+            <FilterTagDesktop
                 onClear={() => setSelectedItems([])}
                 view='filled'
                 checked={selected}
@@ -66,7 +66,7 @@ const CustomFieldMultiple = ({
                 {...restProps}
             >
                 {selected ? checkedContent : contentLabel}
-            </FilterTag>
+            </FilterTagDesktop>
         </div>
     );
 };
@@ -96,7 +96,13 @@ render(() => {
     const [hideLabel, setHideLabel] = React.useState(false);
     const { showArrow, showClear } = controlMap[controls];
 
-    const fieldProps = { size: FIELD_SIZE, shape: FIELD_SHAPE, showArrow, showClear };
+    const fieldProps = {
+        size: FIELD_SIZE,
+        shape: FIELD_SHAPE,
+        showArrow,
+        showClear,
+        hideFieldLabel: hideLabel,
+    };
 
     const [selected, setSelected] = React.useState([]);
 
@@ -177,9 +183,9 @@ render(() => {
         <>
             <style>
                 {`
-                    .filter-tag-options-list {
-                        width: 280px;
-                        min-width: 280px !important;
+                    .filter-tag-options-list-desktop {
+                        width: 200px;
+                        min-width: 200px !important;
                     }
                     .filter-tag-calendar-popover {
                         border-radius: 0;
@@ -208,9 +214,8 @@ render(() => {
                 onChange={handleChangeSelected}
                 selected={selected}
                 Option={BaseOption}
-                label={hideLabel}
                 fieldProps={fieldProps}
-                optionsListClassName='filter-tag-options-list'
+                optionsListClassName='filter-tag-options-list-desktop'
             />
             <Gap size={16} />
             <SelectDesktop
@@ -221,13 +226,12 @@ render(() => {
                 onChange={handleChangeMultiple}
                 selected={selectedMultiple}
                 multiple={true}
-                label={hideLabel}
                 fieldProps={fieldProps}
-                optionsListClassName='filter-tag-options-list'
+                optionsListClassName='filter-tag-options-list-desktop'
             />
             <Gap size={16} />
             <div ref={anchorRef} tabIndex={-1} onBlur={handleWrapperBlur}>
-                <FilterTag
+                <FilterTagDesktop
                     size={FIELD_SIZE}
                     shape={FIELD_SHAPE}
                     view='filled'
@@ -239,7 +243,7 @@ render(() => {
                     open={open}
                 >
                     {selectedRange ? checkedContent : content}
-                </FilterTag>
+                </FilterTagDesktop>
                 <Popover
                     anchorElement={anchorRef.current}
                     offset={[0, 4]}
@@ -253,12 +257,9 @@ render(() => {
                         className='filter-tag-calendar-panel'
                         onMouseDown={(event) => event.preventDefault()}
                     >
-                        <Calendar
+                        <CalendarDesktop
                             ref={calendarRef}
-                            breakpoint={BREAKPOINT}
                             responsive={true}
-                            open={open}
-                            onClose={handleClose}
                             selectedFrom={selectedFrom}
                             selectedTo={selectedTo}
                             onChange={handleUpdatePeriod}
@@ -300,7 +301,7 @@ render(() => {
 //MOBILE
 // Одиночный выбор
 const CustomField = ({
-    label,
+    hideFieldLabel,
     selected,
     setSelectedItems,
     innerProps: { ref, ...restInnerProps },
@@ -308,7 +309,7 @@ const CustomField = ({
 }) => {
     const checkedContent = (
         <span>
-            {!label && 'Одиночный выбор:'} {selected && selected.content}
+            {!hideFieldLabel && 'Одиночный выбор:'} {selected && selected.content}
         </span>
     );
 
@@ -316,7 +317,7 @@ const CustomField = ({
 
     return (
         <div ref={ref}>
-            <FilterTag
+            <FilterTagMobile
                 onClear={() => setSelectedItems([])}
                 view='filled'
                 checked={selected}
@@ -324,14 +325,14 @@ const CustomField = ({
                 {...restProps}
             >
                 {selected ? checkedContent : contentLabel}
-            </FilterTag>
+            </FilterTagMobile>
         </div>
     );
 };
 
 // Множественный выбор
 const CustomFieldMultiple = ({
-    label,
+    hideFieldLabel,
     selected,
     setSelectedItems,
     selectedMultiple,
@@ -345,7 +346,7 @@ const CustomFieldMultiple = ({
             <span>Множественный выбор ({selectedMultiple.length})</span>
         ) : (
             <span>
-                {!label && 'Множественный выбор:'} {content}
+                {!hideFieldLabel && 'Множественный выбор:'} {content}
             </span>
         );
 
@@ -353,7 +354,7 @@ const CustomFieldMultiple = ({
 
     return (
         <div ref={ref}>
-            <FilterTag
+            <FilterTagMobile
                 onClear={() => setSelectedItems([])}
                 view='filled'
                 checked={selected}
@@ -361,7 +362,7 @@ const CustomFieldMultiple = ({
                 {...restProps}
             >
                 {selected ? checkedContent : contentLabel}
-            </FilterTag>
+            </FilterTagMobile>
         </div>
     );
 };
@@ -388,7 +389,13 @@ render(() => {
     const [hideLabel, setHideLabel] = React.useState(false);
     const { showArrow, showClear } = controlMap[controls];
 
-    const fieldProps = { size: FIELD_SIZE, shape: FIELD_SHAPE, showArrow, showClear };
+    const fieldProps = {
+        size: FIELD_SIZE,
+        shape: FIELD_SHAPE,
+        showArrow,
+        showClear,
+        hideFieldLabel: hideLabel,
+    };
 
     const [selected, setSelected] = React.useState([]);
 
@@ -450,9 +457,15 @@ render(() => {
         <>
             <style>
                 {`
-                    .filter-tag-options-list {
-                        width: 280px;
-                        min-width: 280px !important;
+                    .filter-tag-calendar-mobile [class*='dayNames'],
+                    [data-test-id='filter-tag-calendar-mobile'] [class*='dayNames'] {
+                        padding-left: var(--gap-16);
+                        padding-right: var(--gap-16);
+                    }
+                    .filter-tag-calendar-mobile [class*='virtuoso'],
+                    [data-test-id='filter-tag-calendar-mobile'] [class*='virtuoso'] {
+                        margin-left: var(--gap-16);
+                        margin-right: var(--gap-16);
                     }
                 `}
             </style>
@@ -464,9 +477,9 @@ render(() => {
                 Field={CustomField}
                 onChange={handleChangeSelected}
                 selected={selected}
-                label={hideLabel}
                 fieldProps={fieldProps}
-                optionsListClassName='filter-tag-options-list'
+                Option={BaseOption}
+                optionProps={{ checkmarkPosition: 'after' }}
             />
             <Gap size={16} />
             <SelectMobile
@@ -478,12 +491,14 @@ render(() => {
                 onChange={handleChangeMultiple}
                 selected={selectedMultiple}
                 multiple={true}
-                label={hideLabel}
                 fieldProps={fieldProps}
-                optionsListClassName='filter-tag-options-list'
+                Option={BaseOption}
+                optionProps={{ checkmarkPosition: 'after' }}
             />
             <Gap size={16} />
             <CalendarMobile
+                className='filter-tag-calendar-mobile'
+                dataTestId='filter-tag-calendar-mobile'
                 open={open}
                 onClose={() => setOpen(false)}
                 selectedFrom={selectedFrom}
@@ -549,9 +564,9 @@ const CustomField = ({
     ...restProps
 }) => (
     <div ref={ref}>
-        <FilterTag checked={selected} showClear={false} {...restInnerProps} {...restProps}>
+        <FilterTagDesktop checked={selected} showClear={false} {...restInnerProps} {...restProps}>
             {selected.content}
-        </FilterTag>
+        </FilterTagDesktop>
     </div>
 );
 render(() => {
@@ -573,9 +588,9 @@ render(() => {
         <>
             <style>
                 {`
-                    .filter-tag-options-list {
-                        width: 280px;
-                        min-width: 280px !important;
+                    .filter-tag-options-list-desktop {
+                        width: 200px;
+                        min-width: 200px !important;
                     }
                 `}
             </style>
@@ -587,7 +602,7 @@ render(() => {
                 selected={selected}
                 fieldProps={{ size: 40, shape: 'rectangular' }}
                 Option={BaseOption}
-                optionsListClassName='filter-tag-options-list'
+                optionsListClassName='filter-tag-options-list-desktop'
             />
         </>
     );
@@ -601,9 +616,9 @@ const CustomField = ({
     ...restProps
 }) => (
     <div ref={ref}>
-        <FilterTag checked={selected} showClear={false} {...restInnerProps} {...restProps}>
+        <FilterTagMobile checked={selected} showClear={false} {...restInnerProps} {...restProps}>
             {selected.content}
-        </FilterTag>
+        </FilterTagMobile>
     </div>
 );
 render(() => {
@@ -623,14 +638,6 @@ render(() => {
 
     return (
         <>
-            <style>
-                {`
-                    .filter-tag-options-list {
-                        width: 280px;
-                        min-width: 280px !important;
-                    }
-                `}
-            </style>
             <SelectMobile
                 popoverPosition='bottom-start'
                 options={options}
@@ -638,7 +645,8 @@ render(() => {
                 onChange={handleChangeSelected}
                 selected={selected}
                 fieldProps={{ size: 40, shape: 'rectangular' }}
-                optionsListClassName='filter-tag-options-list'
+                Option={BaseOption}
+                optionProps={{ checkmarkPosition: 'after' }}
             />
         </>
     );
@@ -653,12 +661,12 @@ render(() => {
 render(() => {
     const [disabled, setDisabled] = React.useState(false);
 
-    const checkedContent = <span>Label Value</span>;
+    const checkedContent = <span>Label: Value</span>;
 
     return (
         <Container>
             <Row align='middle'>
-                <FilterTag
+                <FilterTagDesktop
                     size={40}
                     view='filled'
                     shape='rectangular'
@@ -667,9 +675,9 @@ render(() => {
                     disabled={disabled}
                 >
                     <span>Label</span>
-                </FilterTag>
+                </FilterTagDesktop>
                 <Gap size={12} direction='horizontal' />
-                <FilterTag
+                <FilterTagDesktop
                     size={40}
                     view='filled'
                     shape='rectangular'
@@ -678,11 +686,11 @@ render(() => {
                     disabled={disabled}
                 >
                     {checkedContent}
-                </FilterTag>
+                </FilterTagDesktop>
 
                 <Gap size={12} direction='horizontal' />
 
-                <FilterTag
+                <FilterTagDesktop
                     size={40}
                     view='filled'
                     shape='rectangular'
@@ -691,11 +699,11 @@ render(() => {
                     disabled={disabled}
                 >
                     {checkedContent}
-                </FilterTag>
+                </FilterTagDesktop>
 
                 <Gap size={12} direction='horizontal' />
 
-                <FilterTag
+                <FilterTagDesktop
                     size={40}
                     view='filled'
                     shape='rectangular'
@@ -703,8 +711,77 @@ render(() => {
                     disabled={disabled}
                 >
                     {checkedContent}
-                </FilterTag>
+                </FilterTagDesktop>
             </Row>
+            <Gap size={24} />
+            <Switch
+                label='Заблокированное состояние'
+                checked={disabled}
+                onChange={() => setDisabled((prevState) => !prevState)}
+            />
+        </Container>
+    );
+});
+//MOBILE
+render(() => {
+    const [disabled, setDisabled] = React.useState(false);
+
+    const checkedContent = <span>Label: Value</span>;
+
+    return (
+        <Container>
+            <div
+                style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'flex-start',
+                    gap: 24,
+                }}
+            >
+                <FilterTagMobile
+                    size={40}
+                    view='filled'
+                    shape='rectangular'
+                    checked={false}
+                    showClear={false}
+                    disabled={disabled}
+                >
+                    <span>Label</span>
+                </FilterTagMobile>
+
+                <FilterTagMobile
+                    size={40}
+                    view='filled'
+                    shape='rectangular'
+                    checked={true}
+                    showClear={false}
+                    disabled={disabled}
+                >
+                    {checkedContent}
+                </FilterTagMobile>
+
+                <FilterTagMobile
+                    size={40}
+                    view='filled'
+                    shape='rectangular'
+                    checked={true}
+                    showArrow={false}
+                    disabled={disabled}
+                >
+                    {checkedContent}
+                </FilterTagMobile>
+
+                <FilterTagMobile
+                    size={40}
+                    view='filled'
+                    shape='rectangular'
+                    checked={true}
+                    disabled={disabled}
+                >
+                    {checkedContent}
+                </FilterTagMobile>
+            </div>
+
             <Gap size={24} />
             <Switch
                 label='Заблокированное состояние'
@@ -723,7 +800,7 @@ render(() => {
 ```jsx live
 render(() => (
     <Container>
-        <FilterTag
+        <FilterTagDesktop
             size={40}
             shape='rectangular'
             checked={true}
@@ -742,7 +819,7 @@ render(() => (
             }
         >
             <span>Label: Value</span>
-        </FilterTag>
+        </FilterTagDesktop>
     </Container>
 ));
 ```

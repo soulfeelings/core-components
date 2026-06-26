@@ -135,6 +135,7 @@ describe('Render tests', () => {
         expect(container.querySelector('.clear')).toBeInTheDocument();
         expect(getAllByRole('button')).toHaveLength(2);
         expect(container.querySelector('.valueButton')).toHaveClass('withChevronAndClear');
+        expect(container.firstChild).toHaveClass('withSplitControls');
     });
 
     it('should render chevron only when checked and showClear=false', () => {
@@ -157,10 +158,11 @@ describe('Render tests', () => {
 
         expect(container.querySelector('.chevron')).not.toBeInTheDocument();
         expect(container.querySelector('.clear')).toBeInTheDocument();
-        expect(container.querySelector('.clear')).toHaveClass('withClearOnly');
+        expect(container.firstChild).toHaveClass('withClearOnly');
         expect(getAllByRole('button')).toHaveLength(2);
-        expect(container.querySelector('.valueButton')).toHaveClass('withClearOnly');
+        expect(container.querySelector('.valueButton')).not.toHaveClass('withClearOnly');
         expect(container.querySelector('.valueButton')).not.toHaveClass('withChevronAndClear');
+        expect(container.firstChild).not.toHaveClass('withSplitControls');
     });
 
     it('should not render chevron or clear when checked and both hidden', () => {

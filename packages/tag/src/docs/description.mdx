@@ -15,7 +15,7 @@ render(() => {
             <Row align='middle'>
                 {SIZES.map((size) => (
                     <div key={size} style={{ marginRight: 12 }}>
-                        <Tag
+                        <TagDesktop
                             size={size}
                             checked={checked[size]}
                             onClick={() => setChecked({ ...checked, [size]: !checked[size] })}
@@ -23,7 +23,35 @@ render(() => {
                             shape='rectangular'
                         >
                             Label
-                        </Tag>
+                        </TagDesktop>
+                    </div>
+                ))}
+            </Row>
+        </Container>
+    );
+});
+//MOBILE
+render(() => {
+    const SIZES = [48, 40, 32];
+
+    const [checked, setChecked] = React.useState(
+        Object.fromEntries(SIZES.map((key) => [key, false])),
+    );
+
+    return (
+        <Container>
+            <Row align='middle'>
+                {SIZES.map((size) => (
+                    <div key={size} style={{ marginRight: 12 }}>
+                        <TagMobile
+                            size={size}
+                            checked={checked[size]}
+                            onClick={() => setChecked({ ...checked, [size]: !checked[size] })}
+                            view='filled'
+                            shape='rectangular'
+                        >
+                            Label
+                        </TagMobile>
                     </div>
                 ))}
             </Row>

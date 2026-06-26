@@ -3,11 +3,11 @@
 :root {
     /* chevron */
     --filter-tag-chevron-color: var(--color-light-neutral-translucent-700);
-    --filter-tag-chevron-disabled-color: var(--color-light-neutral-700);
+    --filter-tag-chevron-disabled-color: var(--color-light-text-tertiary);
 
     /* chevron inverted */
     --filter-tag-inverted-chevron-color: var(--color-light-neutral-translucent-700-inverted);
-    --filter-tag-inverted-chevron-disabled-color: var(--color-light-neutral-700-inverted);
+    --filter-tag-inverted-chevron-disabled-color: var(--color-light-text-tertiary-inverted);
 
     /* separator */
     --filter-tag-separator-background-color-hover: transparent;
